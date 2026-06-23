@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+  <title>Home</title>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <section class="rounded-3xl border border-slate-200 bg-slate-50 p-8 shadow-sm">
+      <h1 class="text-3xl font-bold mb-8">All Blogs</h1>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <% blogs.forEach((blog) => { %>
+          <div class="bg-white rounded-lg border border-slate-200 shadow-md hover:shadow-lg transition-shadow overflow-hidden">
+            <% if (blog.coverImageURL) { %>
+              <img src="<%= blog.coverImageURL %>" alt="<%= blog.title %>" class="w-full h-48 object-cover">
+            <% } %>
+            <div class="p-6">
+              <h2 class="text-xl font-bold mb-2 text-slate-900"><%= blog.title %></h2>
+              <div class="mt-4 flex items-center gap-3">
+                <a href="/blog/<%= blog._id %>" class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                  View
+                </a>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

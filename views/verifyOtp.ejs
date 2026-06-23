@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include("partials/head") %>
+  <title>Verify OTP</title>
+</head>
+<body class="bg-slate-100">
+  <%- include("partials/navbar") %>
+
+  <main class="mx-auto max-w-md px-4 py-12">
+    <section class="rounded-3xl bg-white p-8 shadow-xl">
+      <h1 class="text-3xl font-bold text-slate-900">Verify OTP</h1>
+      <p class="mt-2 text-sm text-slate-500">
+        OTP sent to <span class="font-semibold"><%= email %></span>
+      </p>
+
+      <% if (locals.error) { %>
+        <div class="mt-5 rounded-xl bg-red-50 px-4 py-3 text-red-700">
+          <%= error %>
+        </div>
+      <% } %>
+
+      <form action="/verify-otp" method="POST" class="mt-6 space-y-5">
+        <input
+          type="text"
+          name="otp"
+          maxlength="6"
+          required
+          placeholder="Enter 6 digit OTP"
+          class="w-full rounded-2xl border border-slate-300 px-4 py-3 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/10"
+        />
+
+        <button
+          type="submit"
+          class="w-full rounded-2xl bg-blue-600 px-6 py-3 font-semibold text-white hover:bg-blue-700"
+        >
+          Verify Account
+        </button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

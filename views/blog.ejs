@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+  <title><%= blog.title %></title>
+</head>
+ 
+<body class="bg-slate-100">
+  <%- include('partials/navbar') %>
+
+  <main class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+    <article class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl">
+
+      <% if (blog.coverImageURL) { %>
+        <div class="relative">
+          <img 
+            src="<%= blog.coverImageURL %>" 
+            alt="<%= blog.title %>" 
+            class="h-[420px] w-full object-cover"
+          />
+
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+
+          <div class="absolute bottom-0 p-8">
+            <span class="mb-3 inline-block rounded-full bg-blue-600 px-4 py-1 text-sm font-semibold text-white shadow">
+              Blog
+            </span>
+
+            <h1 class="max-w-3xl text-4xl font-extrabold leading-tight text-white sm:text-5xl">
+              <%= blog.title %>
+            </h1>
+          </div>
+        </div>
+      <% } else { %>
+        <div class="bg-gradient-to-r from-slate-900 to-slate-700 p-10">
+          <span class="mb-3 inline-block rounded-full bg-blue-600 px-4 py-1 text-sm font-semibold text-white">
+            Blog
+          </span>
+
+          <h1 class="max-w-3xl text-4xl font-extrabold leading-tight text-white sm:text-5xl">
+            <%= blog.title %>
+          </h1>
+        </div>
+      <% } %>
+
+      <div class="px-6 py-8 sm:px-10">
+
+        <div class="mb-8 flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-center sm:justify-between">
+          <p class="text-sm font-medium text-slate-500">
+            Published on
+            <span class="font-semibold text-slate-700">
+              <%= blog.createdAt ? blog.createdAt.toDateString() : "Recently" %>
+            </span>
+          </p>
+
+          <a href="/" class="w-fit rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-200">
+            ← Back
+          </a>
+        </div>
+
+        <div class="prose prose-lg prose-slate max-w-none leading-relaxed text-slate-700">
+          <%- blog.body %>
+        </div>
+
+        <!-- Author Section -->
+        <section class="mt-12 border-t border-slate-200 pt-8">
+          <h3 class="mb-5 text-xl font-bold text-slate-900">
+            About the Author
+          </h3>
+
+          <div class="flex flex-col gap-5 rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-sm sm:flex-row sm:items-center">
+            <img
+              src="/images/default.png"
+              alt="<%= blog.createdBy.fullName %>"
+              class="h-20 w-20 rounded-full border-4 border-white object-cover shadow-md"
+            />
+
+            <div>
+              <p class="text-sm font-semibold uppercase tracking-wide text-blue-600">
+                Written By
+              </p>
+
+              <h4 class="mt-1 text-2xl font-bold text-slate-900">
+                <%= blog.createdBy.fullName %>
+              </h4>
+
+              <p class="mt-1 text-sm text-slate-500">
+                Author & Contributor
+              </p>
+
+              <p class="mt-3 text-sm text-slate-600">
+                Published on <%= blog.createdAt ? blog.createdAt.toDateString() : "Recently" %>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Comment Section -->
+        <section class="mt-12 border-t border-slate-200 pt-8">
+
+  <% if (locals.user) { %>
+    <form
+      action="/blog/comment/<%= blog._id %>"
+      method="POST"
+      class="rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-sm sm:p-8"
+    >
+      <label class="mb-3 block text-lg font-semibold text-slate-800">
+        Your Comment
+      </label>
+
+      <textarea
+        name="content"
+        rows="5"
+        required
+        placeholder="What do you think about this blog?"
+        class="w-full resize-none rounded-2xl border border-slate-300 bg-white px-5 py-4 text-slate-700 shadow-sm transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/10"
+      ></textarea>
+
+      <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-sm text-slate-500">
+          Be respectful and constructive.
+        </p>
+
+        <button
+          type="submit"
+          class="rounded-full bg-blue-600 px-8 py-3 font-semibold text-white shadow-lg transition hover:-translate-y-1 hover:bg-blue-700"
+        >
+          Publish Comment
+        </button>
+      </div>
+    </form>
+  <% } else { %>
+    <div class="rounded-3xl border border-slate-200 bg-slate-50 p-8 text-center shadow-sm">
+      <h3 class="text-xl font-bold text-slate-900">
+        Want to comment?
+      </h3>
+      <p class="mt-2 text-slate-500">
+        Please sign in to share your thoughts.
+      </p>
+      <a
+        href="/signin"
+        class="mt-5 inline-block rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-blue-700"
+      >
+        Sign In to Comment
+      </a>
+    </div>
+  <% } %>
+
+  <!-- Show Comments -->
+  <div class="mt-10">
+    <h2 class="mb-6 text-2xl font-bold text-slate-900">
+      Comments
+    </h2>
+
+    <% if (comments && comments.length > 0) { %>
+      <% comments.forEach((comment) => { %>
+        <div class="mb-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="mb-3 flex items-center gap-3">
+            <img
+              src="/images/default.png"
+              alt="user"
+              class="h-11 w-11 rounded-full border-2 border-slate-200 object-cover"
+            />
+
+            <div>
+              <h4 class="font-semibold text-slate-900">
+                <%= comment.createdBy.fullName %>
+              </h4>
+
+              <p class="text-xs text-slate-500">
+                <%= comment.createdAt.toDateString() %>
+              </p>
+            </div>
+          </div>
+
+          <p class="leading-relaxed text-slate-700">
+            <%= comment.content %>
+          </p>
+        </div>
+      <% }) %>
+    <% } else { %>
+      <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-slate-500">
+        No comments yet. Be the first one to comment.
+      </div>
+    <% } %>
+  </div>
+
+</section>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
